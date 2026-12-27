@@ -1,819 +1,2308 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>小熊同学 · 个人主页</title>
-<meta name="description" content="小熊同学的个人主页：Java 后端工程师，开源项目 GitStarts（www.gitstars.cn）作者。" />
-<link rel="icon" href="https://xxh11432.github.io/assets/images/jobs.png" />
-<style>
-  :root {
-    --bg: #0b1020;
-    --bg-soft: #10172e;
-    --surface: rgba(255, 255, 255, 0.045);
-    --surface-hover: rgba(255, 255, 255, 0.08);
-    --border: rgba(255, 255, 255, 0.09);
-    --text: #e7ecf6;
-    --muted: #97a3bd;
-    --violet: #7c5cff;
-    --pink: #ff4fa3;
-    --cyan: #22d3ee;
-    --orange: #ff9e5e;
-    --grad: linear-gradient(120deg, #7c5cff 0%, #ff4fa3 50%, #ff9e5e 100%);
-    --radius: 20px;
-    --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>熊潇华 · xxh11432 — Engineering Ledger</title>
+  <meta name="description" content="熊潇华（xxh11432）个人主页：重庆大学，Java 后端、AI Agent / RAG、全栈与原生 Android 工程，GitStarts（www.gitstars.cn）作者。" />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23273248' stroke-width='2'/%3E%3Cpath d='M18 22l11 10-11 10M34 42h12' stroke='%2360a5fa' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("xxh-theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #07090d;
+      --bg-elev: #0c1018;
+      --bg-card: #101622;
+      --bg-card-hover: #141c2b;
+      --bg-code: #090d14;
+      --line: rgba(148, 163, 184, 0.14);
+      --line-strong: rgba(148, 163, 184, 0.28);
+      --text: #e6edf3;
+      --text-soft: #b6c2d2;
+      --muted: #8492a6;
+      --dim: #5c6b80;
+      --accent: #60a5fa;
+      --accent-solid: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --nav-bg: rgba(7, 9, 13, 0.78);
+      --grid-dot: rgba(148, 163, 184, 0.13);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --heat-0: #141b29;
+      --heat-1: #0c4a6e;
+      --heat-2: #0284c7;
+      --heat-3: #38bdf8;
+      --heat-4: #7dd3fc;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    html[data-theme="light"] {
+      --bg: #f6f8fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-code: #f1f5f9;
+      --line: rgba(15, 23, 42, 0.1);
+      --line-strong: rgba(15, 23, 42, 0.22);
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #475569;
+      --dim: #64748b;
+      --accent: #2563eb;
+      --accent-solid: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --nav-bg: rgba(246, 248, 251, 0.82);
+      --grid-dot: rgba(15, 23, 42, 0.11);
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+      --heat-0: #e5ebf3;
+      --heat-1: #bae6fd;
+      --heat-2: #38bdf8;
+      --heat-3: #0284c7;
+      --heat-4: #0369a1;
+    }
 
-  html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
+    /* Subtle architectural dot matrix + top vignette */
+    .canvas-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, #000 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, #000 0%, transparent 78%);
+    }
+    .canvas-glow {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1000px, 95vw);
+      height: 440px;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.14), rgba(16, 185, 129, 0.04) 45%, transparent 72%);
+    }
+    html[data-theme="light"] .canvas-glow {
+      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.08), rgba(5, 150, 105, 0.03) 45%, transparent 72%);
+    }
 
-  /* ---- 背景光晕 ---- */
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.55;
-    z-index: 0;
-    pointer-events: none;
-    animation: drift 18s ease-in-out infinite;
-  }
-  .orb-1 { width: 460px; height: 460px; background: #6d3cff; top: -120px; left: -100px; }
-  .orb-2 { width: 420px; height: 420px; background: #ff2f8e; top: 30%; right: -140px; animation-delay: -6s; }
-  .orb-3 { width: 380px; height: 380px; background: #0fb6d6; bottom: -120px; left: 30%; animation-delay: -12s; }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  @keyframes drift {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(40px, 30px) scale(1.08); }
-    66% { transform: translate(-30px, 50px) scale(0.95); }
-  }
+    a { color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    code, .mono { font-family: var(--font-mono); }
 
-  /* ---- 网格纹理 ---- */
-  .grid-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
-  }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-  .container {
-    position: relative;
-    z-index: 1;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+    /* ---- Navbar ---- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      padding-left: 8px;
+      border-left: 1px solid var(--line);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .nav-links a .idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+      margin-right: 4px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: var(--accent-soft);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+      background: var(--bg-card-hover);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--dim);
+    }
+    .mobile-menu-btn { display: none; }
 
-  /* ---- 导航 ---- */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    backdrop-filter: blur(14px);
-    background: rgba(11, 16, 32, 0.65);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 16px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .logo {
-    font-weight: 800;
-    font-size: 1.15rem;
-    letter-spacing: 0.5px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .logo .dot {
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--grad);
-    box-shadow: 0 0 14px var(--pink);
-  }
-  .nav-links { display: flex; gap: 8px; }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.92rem;
-    padding: 8px 14px;
-    border-radius: 10px;
-    transition: 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); background: var(--surface-hover); }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--bg-elev);
+      padding: 12px 24px 16px;
+    }
+    .mobile-drawer.open { display: grid; gap: 6px; }
+    .mobile-drawer a {
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .mobile-drawer a:hover { background: var(--accent-soft); color: var(--text); }
 
-  /* ---- Hero ---- */
-  .hero {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 40px;
-    align-items: center;
-    min-height: 88vh;
-    padding: 70px 0 40px;
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin-bottom: 22px;
-  }
-  .badge .pulse {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.55); }
-    70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); }
-    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
-  }
+    /* ---- Hero ---- */
+    .hero {
+      padding: 58px 0 42px;
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
 
-  .hero h1 {
-    font-size: clamp(2.5rem, 6vw, 4.2rem);
-    line-height: 1.08;
-    font-weight: 900;
-    letter-spacing: -0.5px;
-  }
-  .hero h1 .name {
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-size: 200% auto;
-    animation: shimmer 5s linear infinite;
-  }
-  @keyframes shimmer {
-    to { background-position: 200% center; }
-  }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 .handle {
+      display: inline-block;
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.84rem, 1.5vw, 0.96rem);
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+    }
+    .hero-sub .sep { color: var(--dim); }
+    .hero-lead {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 530px;
+    }
+    .hero-lead strong { color: var(--text); font-weight: 600; }
 
-  .typed-line {
-    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
-    color: var(--muted);
-    margin: 18px 0 22px;
-    font-weight: 500;
-    min-height: 1.6em;
-  }
-  .typed-line .cursor {
-    display: inline-block;
-    width: 3px;
-    height: 1.15em;
-    background: var(--cyan);
-    margin-left: 4px;
-    vertical-align: -2px;
-    animation: blink 0.9s step-end infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
+    .cta-row {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent-solid);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--bg-card-hover); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--line-strong); }
 
-  .hero p.lead {
-    color: var(--muted);
-    max-width: 560px;
-    margin-bottom: 30px;
-    font-size: 1.02rem;
-  }
-  .cta {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 26px;
-    border-radius: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 0.98rem;
-    transition: 0.2s;
-  }
-  .btn-primary {
-    background: var(--grad);
-    color: #fff;
-    box-shadow: 0 10px 30px rgba(255, 79, 163, 0.35);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 79, 163, 0.45); }
-  .btn-ghost {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .btn-ghost:hover { background: var(--surface-hover); transform: translateY(-2px); }
+    .hero-meta {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 26px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .hero-meta .k { color: var(--dim); display: block; font-size: 0.68rem; letter-spacing: 0.08em; }
+    .hero-meta .v { color: var(--text-soft); }
+    .copy-inline {
+      background: none;
+      border: none;
+      color: var(--text-soft);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0;
+      text-decoration: underline;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 3px;
+    }
+    .copy-inline:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-  /* Hero 视觉 */
-  .hero-visual {
-    display: flex;
-    justify-content: center;
-    position: relative;
-  }
-  .hero-visual .frame {
-    position: relative;
-    width: min(360px, 88vw);
-    aspect-ratio: 1 / 1;
-    border-radius: 28px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--bg-soft);
-    box-shadow: var(--shadow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .hero-visual .frame img {
-    width: 100%; height: 100%;
-    object-fit: contain;
-  }
-  .hero-visual .frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 30% 20%, rgba(124,92,255,0.18), transparent 55%);
-    pointer-events: none;
-  }
-  .float-chip {
-    position: absolute;
-    padding: 10px 16px;
-    border-radius: 12px;
-    background: rgba(11,16,32,0.85);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(8px);
-    font-size: 0.85rem;
-    color: var(--text);
-    box-shadow: var(--shadow);
-    animation: bob 5s ease-in-out infinite;
-  }
-  .float-chip img, .float-chip svg { width: 22px; height: 22px; margin-right: 8px; vertical-align: middle; }
-  .chip-1 { top: 6%; left: -6%; animation-delay: -1s; }
-  .chip-2 { bottom: 12%; right: -8%; animation-delay: -3s; }
-  .chip-3 { top: 42%; right: -4%; animation-delay: -4s; }
-  @keyframes bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
+    /* ---- Interactive Terminal ---- */
+    .terminal {
+      background: var(--bg-code);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 365px;
+    }
+    .term-head {
+      height: 38px;
+      padding: 0 14px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+    .term-dots { display: flex; gap: 6px; }
+    .term-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); display: block; }
+    .term-dots i:first-child { background: #ef4444; opacity: 0.8; }
+    .term-dots i:nth-child(2) { background: #f59e0b; opacity: 0.8; }
+    .term-dots i:nth-child(3) { background: #10b981; opacity: 0.8; }
+    .term-body {
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      flex: 1;
+      max-height: 280px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .term-line { margin-bottom: 8px; }
+    .term-prompt { color: var(--emerald); }
+    .term-cmd { color: var(--text); font-weight: 600; }
+    .term-accent { color: var(--accent); }
+    .term-amber { color: var(--amber); }
+    .term-dim { color: var(--dim); }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .term-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      outline: none;
+      min-width: 0;
+    }
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 14px 10px;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--line);
+    }
+    .term-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .term-chip:hover { color: var(--accent); border-color: var(--accent); }
 
-  /* ---- 统计 ---- */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin: 30px 0 90px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    text-align: center;
-    backdrop-filter: blur(10px);
-    transition: 0.25s;
-  }
-  .stat:hover { transform: translateY(-4px); background: var(--surface-hover); }
-  .stat .num {
-    font-size: 2rem;
-    font-weight: 900;
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .stat .label { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    /* ---- Telemetry Strip ---- */
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      overflow: hidden;
+      margin: 14px 0 74px;
+    }
+    .tele-cell {
+      padding: 20px 22px;
+      border-right: 1px solid var(--line);
+      position: relative;
+    }
+    .tele-cell:last-child { border-right: none; }
+    .tele-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tele-value {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .tele-sub {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .tele-badge {
+      font-size: 0.62rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tele-badge.live {
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--emerald-soft);
+    }
 
-  /* ---- 通用 section ---- */
-  section { margin-bottom: 90px; }
-  .section-head { text-align: center; margin-bottom: 44px; }
-  .section-head .kicker {
-    color: var(--cyan);
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 700;
-  }
-  .section-head h2 {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-    font-weight: 850;
-    margin-top: 8px;
-  }
+    /* ---- Section ---- */
+    section { margin-bottom: 84px; scroll-margin-top: 80px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+    .section-head h2 {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--dim);
+    }
 
-  /* ---- 关于 ---- */
-  .about-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 28px;
-    align-items: center;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 36px;
-    backdrop-filter: blur(10px);
-  }
-  .about-card .avatar {
-    width: 92px; height: 92px;
-    border-radius: 22px;
-    object-fit: cover;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-  }
-  .about-card p { color: var(--muted); margin-bottom: 10px; }
-  .about-card p strong { color: var(--text); }
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .tag {
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    font-size: 0.82rem;
-    color: var(--text);
-  }
+    /* ---- About ---- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+    }
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .about-main {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .avatar-frame {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      padding: 4px;
+      border-radius: 16px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+    }
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .about-main p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+    .about-main p strong { color: var(--text); font-weight: 600; }
+    .quote-block {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--accent);
+      background: var(--bg-code);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+    .principles { display: grid; gap: 10px; }
+    .principle {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+    }
+    .principle .p-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .principle .p-idx {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+    .principle p {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
-  /* ---- 技术栈 ---- */
-  .skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 16px;
-  }
-  .skill {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 26px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: 0.25s;
-    text-align: center;
-  }
-  .skill:hover { transform: translateY(-5px); background: var(--surface-hover); border-color: rgba(255,255,255,0.2); }
-  .skill img { width: 52px; height: 52px; object-fit: contain; }
-  .skill svg { width: 52px; height: 52px; }
-  .skill span { font-size: 0.9rem; color: var(--muted); }
+    /* ---- Flagship Product ---- */
+    .flagship {
+      background: var(--bg-elev);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .flagship-top {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.04fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .flagship h3 {
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .flagship p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .flagship-stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .fs-item {
+      padding: 10px 8px;
+      border-radius: 8px;
+      background: var(--bg-code);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+    .fs-item b {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .fs-item span {
+      font-size: 0.68rem;
+      color: var(--dim);
+    }
+    .evidence-callout {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      background: var(--amber-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+    .evidence-callout strong { color: var(--amber); }
 
-  /* ---- 在线产品 ---- */
-  .product-card {
-    display: grid;
-    grid-template-columns: 1.02fr 1fr;
-    gap: 34px;
-    align-items: center;
-    padding: 34px;
-    background: linear-gradient(135deg, rgba(124,92,255,0.12), rgba(255,79,163,0.08));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    backdrop-filter: blur(10px);
-  }
-  .live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(52, 211, 153, 0.1);
-    border: 1px solid rgba(52, 211, 153, 0.35);
-    color: #6ee7b7;
-    font-size: 0.78rem;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-  .live-pill .pulse {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #34d399;
-    animation: pulse 2s infinite;
-  }
-  .product-info h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 850; margin-bottom: 12px; }
-  .product-info p { color: var(--muted); font-size: 0.95rem; }
-  .product-points { list-style: none; margin: 18px 0; display: grid; gap: 10px; }
-  .product-points li { color: var(--muted); font-size: 0.9rem; padding-left: 20px; position: relative; }
-  .product-points li::before {
-    content: "";
-    position: absolute;
-    left: 4px; top: 0.55em;
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--grad);
-  }
-  .product-points strong { color: var(--text); }
-  .product-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 26px; }
-  .product-stats div {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 8px;
-    text-align: center;
-  }
-  .product-stats b {
-    display: block;
-    font-size: 1.15rem;
-    background: var(--grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .product-stats span { color: var(--muted); font-size: 0.72rem; }
-  .product-shot {
-    position: relative;
-    display: block;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-  }
-  .product-shot img { display: block; width: 100%; height: auto; transition: transform 0.4s; }
-  .product-shot:hover img { transform: scale(1.03); }
-  .shot-hint {
-    position: absolute;
-    right: 14px; bottom: 14px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: rgba(11,16,32,0.85);
-    border: 1px solid var(--border);
-    color: var(--cyan);
-    font-size: 0.8rem;
-    font-weight: 600;
-    backdrop-filter: blur(8px);
-  }
+    .browser-frame {
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+      background: var(--bg-code);
+      box-shadow: var(--shadow);
+      display: block;
+      text-decoration: none;
+    }
+    .browser-bar {
+      height: 30px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+    }
+    .browser-url {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+    }
+    .browser-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .browser-frame:hover img { transform: scale(1.02); }
 
-  /* ---- 开源项目 ---- */
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-    gap: 18px;
-  }
-  .project {
-    display: block;
-    padding: 28px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: inherit;
-    text-decoration: none;
-    transition: 0.25s;
-  }
-  .project:hover { transform: translateY(-5px); background: var(--surface-hover); border-color: rgba(255,255,255,0.2); }
-  .project-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .project-icon {
-    width: 44px; height: 44px;
-    flex: 0 0 auto;
-    border-radius: 12px;
-    background: var(--grad);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 8px 22px rgba(255, 79, 163, 0.28);
-  }
-  .project-icon svg { width: 22px; height: 22px; fill: #fff; }
-  .project h3 { font-size: 1.05rem; letter-spacing: 0.2px; }
-  .project .project-sub { color: var(--muted); font-size: 0.78rem; }
-  .project p { color: var(--muted); font-size: 0.9rem; }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .project-tags span {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.75rem;
-  }
-  .project-link { display: inline-block; margin-top: 18px; color: var(--cyan); font-size: 0.85rem; font-weight: 600; }
-  .project-links { display: flex; gap: 20px; flex-wrap: wrap; }
-  .project-links .project-link:first-child { color: var(--pink); }
+    /* Pipeline Blueprint */
+    .pipeline {
+      border-top: 1px solid var(--line);
+      padding: 18px 28px 22px;
+      background: var(--bg-code);
+    }
+    .pipeline-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      margin-bottom: 12px;
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .pipe-step {
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      position: relative;
+    }
+    .pipe-step::after {
+      content: "→";
+      position: absolute;
+      right: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--dim);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      z-index: 2;
+    }
+    .pipe-step:last-child::after { display: none; }
+    .pipe-step .s-num {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .pipe-step .s-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+    .pipe-step .s-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
 
-  /* ---- GitHub CTA ---- */
-  .github-card {
-    position: relative;
-    text-align: center;
-    padding: 56px 30px;
-    background: linear-gradient(135deg, rgba(124,92,255,0.16), rgba(255,79,163,0.14));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .github-card h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 12px; }
-  .github-card p { color: var(--muted); margin-bottom: 28px; }
+    /* ---- Filter Tabs & Projects ---- */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .filter-tab:hover { color: var(--text); border-color: var(--line-strong); }
+    .filter-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .filter-tab .count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      opacity: 0.8;
+    }
 
-  /* ---- Footer ---- */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 34px 0;
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
-  footer .heart { color: var(--pink); }
-  footer a { color: var(--text); text-decoration: none; }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .proj-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .proj-card:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+    .proj-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.07), rgba(16, 185, 129, 0.03) 60%, var(--bg-elev));
+    }
+    .proj-card.hidden { display: none; }
+    .proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .proj-exhibit {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+    }
+    .proj-status {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .proj-status.live { color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); background: var(--emerald-soft); }
+    .proj-status.prep { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); background: var(--amber-soft); }
+    .proj-status.active { color: var(--accent); border-color: rgba(59, 130, 246, 0.35); background: var(--accent-soft); }
+    .proj-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .proj-card h3 {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .proj-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .lang-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .proj-desc {
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .proj-tags span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--bg-code);
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+    }
+    .proj-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .proj-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .proj-link.primary { color: var(--emerald); }
+    .proj-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  .socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
-  .socials a {
-    width: 44px; height: 44px;
-    display: grid; place-items: center;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    transition: 0.2s;
-  }
-  .socials a:hover { transform: translateY(-3px); background: var(--surface-hover); }
-  .socials svg { width: 20px; height: 20px; fill: var(--muted); }
-  .socials a:hover svg { fill: var(--text); }
+    /* Language Distribution Bar */
+    .lang-card {
+      margin-top: 16px;
+      padding: 18px 22px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .lang-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+      flex-wrap: wrap;
+    }
+    .lang-bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-code);
+      border: 1px solid var(--line);
+    }
+    .lang-bar span { display: block; height: 100%; transition: opacity 0.15s; }
+    .lang-bar span:hover { opacity: 0.8; }
+    .lang-legend {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+    .lang-legend span b { color: var(--text); }
+    .lang-legend span em { font-style: normal; color: var(--dim); margin-left: 4px; }
 
-  /* ---- 出现动画 ---- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: none; }
+    /* ---- Tech Stack ---- */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .stack-col {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .stack-col-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+    }
+    .stack-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .stack-list { list-style: none; display: grid; gap: 8px; }
+    .stack-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--bg-code);
+      border: 1px solid var(--line);
+    }
+    .stack-list li span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--dim);
+    }
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; text-align: center; min-height: auto; padding-top: 40px; }
-    .hero p.lead { margin-inline: auto; }
-    .cta { justify-content: center; }
-    .hero-visual { order: -1; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .about-card { grid-template-columns: 1fr; text-align: center; }
-    .about-card .avatar { margin: 0 auto; }
-    .tags { justify-content: center; }
-    .nav-links { display: none; }
-    .float-chip { display: none; }
-    .product-card { grid-template-columns: 1fr; padding: 24px; }
-    .product-shot { order: -1; }
-    .product-stats { grid-template-columns: repeat(2, 1fr); }
-  }
-</style>
+    /* ---- Contribution Heatmap ---- */
+    .activity-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .activity-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .activity-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .activity-stats b { color: var(--text); }
+    .activity-body {
+      display: grid;
+      grid-template-columns: auto minmax(260px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .heat-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: start;
+    }
+    .heat-days {
+      display: grid;
+      grid-template-rows: repeat(7, 17px);
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--dim);
+      align-items: center;
+      padding-right: 2px;
+    }
+    .heat-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+      max-width: 100%;
+    }
+    .heatmap {
+      display: grid;
+      grid-template-rows: repeat(7, 17px);
+      grid-auto-flow: column;
+      grid-auto-columns: 17px;
+      gap: 5px;
+      width: max-content;
+    }
+    .heat-cell {
+      width: 17px;
+      height: 17px;
+      border-radius: 3px;
+      background: var(--heat-0);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .heat-cell:hover { transform: scale(1.18); border-color: var(--text); }
+    .heat-cell.l1 { background: var(--heat-1); }
+    .heat-cell.l2 { background: var(--heat-2); }
+    .heat-cell.l3 { background: var(--heat-3); }
+    .heat-cell.l4 { background: var(--heat-4); }
+    .activity-side {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .side-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+    }
+    .peak-list { display: grid; gap: 8px; }
+    .peak-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-code);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .peak-item .pd { color: var(--text-soft); }
+    .peak-item .pc { color: var(--accent); font-weight: 700; }
+    .activity-side-link {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .activity-side-link a { color: var(--accent); text-decoration: none; }
+    .activity-side-link a:hover { text-decoration: underline; }
+    .heat-foot {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+    .heat-legend { display: inline-flex; align-items: center; gap: 4px; }
+    .heat-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; }
+
+    /* ---- Footer ---- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--dim);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a, .foot-links button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0;
+    }
+    .foot-links a:hover, .foot-links button:hover { color: var(--accent); }
+
+    /* ---- Command Palette Modal ---- */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 6, 12, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 16px 16px;
+    }
+    .cmd-backdrop.open { display: flex; }
+    .cmd-modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cmd-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cmd-input-wrap span { font-family: var(--font-mono); color: var(--accent); font-size: 0.9rem; }
+    .cmd-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: var(--font-sans);
+    }
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+      display: grid;
+      gap: 2px;
+    }
+    .cmd-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .cmd-item.selected, .cmd-item:hover {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .cmd-item .cmd-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--dim);
+    }
+    .cmd-foot {
+      padding: 9px 14px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-code);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--emerald);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---- Reveal ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .flagship-top { grid-template-columns: 1fr; }
+      .activity-body { grid-template-columns: 1fr; gap: 18px; }
+      .pipeline-steps { grid-template-columns: repeat(2, 1fr); }
+      .pipe-step::after { display: none; }
+      .stack-grid { grid-template-columns: repeat(2, 1fr); }
+      .telemetry { grid-template-columns: repeat(2, 1fr); }
+      .tele-cell:nth-child(2) { border-right: none; }
+      .tele-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+
+    /* Prevent CSS grid blowouts on narrow mobile viewports */
+    .hero > *,
+    .about-grid > *,
+    .about-main > *,
+    .flagship-top > *,
+    .pipeline-steps > *,
+    .proj-grid > *,
+    .stack-grid > *,
+    .telemetry > *,
+    .principles > *,
+    .panel,
+    .terminal,
+    .flagship,
+    .proj-card,
+    .activity-card,
+    .lang-card {
+      min-width: 0;
+    }
+
+    @media (max-width: 720px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 0 16px; gap: 10px; }
+      .nav-links, .brand-tag, .cmd-label-text, .icon-btn .kbd { display: none; }
+      .nav-actions { gap: 6px; }
+      .icon-btn { padding: 0 9px; height: 34px; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero { padding: 28px 0 32px; gap: 22px; }
+      .hero h1 { font-size: 2.15rem; }
+      .hero h1 .handle { margin-left: 0; display: block; margin-top: 4px; font-size: 1.05rem; }
+      .hero-lead { font-size: 0.92rem; }
+      .status-pill { font-size: 0.65rem; padding: 4px 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .terminal { min-height: 300px; }
+      .term-body { font-size: 0.72rem; padding: 12px; }
+      .telemetry { margin: 8px 0 56px; }
+      .tele-cell { padding: 14px 12px; }
+      .tele-label { font-size: 0.6rem; gap: 4px; }
+      .tele-badge { font-size: 0.56rem; padding: 1px 5px; }
+      .tele-value { font-size: 1.45rem; }
+      .tele-sub { font-size: 0.7rem; }
+      .panel { padding: 18px; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-card { padding: 18px; }
+      .proj-card.featured { grid-column: span 1; }
+      .flagship-stats { grid-template-columns: repeat(3, 1fr); }
+      .about-main { grid-template-columns: 1fr; gap: 16px; }
+      .quote-block { overflow-wrap: anywhere; font-size: 0.72rem; }
+      .stack-grid { grid-template-columns: 1fr; }
+      .pipeline-steps { grid-template-columns: 1fr; }
+      .flagship-top { padding: 18px; gap: 20px; }
+      .pipeline { padding: 14px 18px 18px; }
+      .activity-card { padding: 16px; }
+      section { margin-bottom: 58px; }
+    }
+
+    @media (max-width: 400px) {
+      .flagship-stats { grid-template-columns: repeat(2, 1fr); }
+      .cta-row .btn { padding: 9px 14px; font-size: 0.83rem; }
+    }
+  </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="grid-overlay"></div>
+  <div class="canvas-bg" aria-hidden="true"></div>
+  <div class="canvas-glow" aria-hidden="true"></div>
 
-  <nav>
-    <div class="nav-inner">
-      <a class="logo" href="#top"><span class="dot"></span>小熊同学</a>
-      <div class="nav-links">
-        <a href="#about">关于</a>
-        <a href="#product">产品</a>
-        <a href="#skills">技术栈</a>
-        <a href="#projects">项目</a>
-        <a href="#github">GitHub</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">&gt;_</span>
+        <span>xxh11432</span>
+        <span class="brand-tag">LEDGER</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#about"><span class="idx">01</span>关于</a>
+        <a href="#flagship"><span class="idx">02</span>旗舰产品</a>
+        <a href="#projects"><span class="idx">03</span>开源矩阵</a>
+        <a href="#stack"><span class="idx">04</span>技术栈</a>
+        <a href="#activity"><span class="idx">05</span>活跃度</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="openCmd" type="button" aria-label="打开命令面板">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-label-text">搜索 / 指令</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换深浅色">
+          <span id="themeIcon" aria-hidden="true" style="display:inline-flex;align-items:center"></span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="展开导航" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
-  </nav>
-
-  <header class="container hero" id="top">
-    <div>
-      <span class="badge"><span class="pulse"></span>欢迎来到我的主页</span>
-      <h1>你好，我是<br /><span class="name">小熊同学</span></h1>
-      <div class="typed-line" id="typed"></div>
-      <p class="lead">
-        一名专注于 Java 后端开发的工程师，熟练使用 Spring Boot、Redis 与 MySQL 构建稳定高效的服务。
-        热爱计算机科学与 IT 互联网事业，希望用代码让这个世界变得更加美好。
-      </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/xxh11432" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          访问 GitHub
-        </a>
-        <a class="btn btn-ghost" href="#about">了解更多</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="frame">
-        <img src="https://xxh11432.github.io/assets/images/technologist.png" alt="后端开发者" />
-      </div>
-      <div class="float-chip chip-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z"/><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/></svg>Java</div>
-      <div class="float-chip chip-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M116.452 6.643a59.104 59.104 0 01-6.837 12.136A64.249 64.249 0 0064.205-.026C28.984-.026 0 28.982 0 64.242a64.316 64.316 0 0019.945 46.562l2.368 2.1a64.22 64.22 0 0041.358 15.122c33.487 0 61.637-26.24 64.021-59.683 1.751-16.371-3.051-37.077-11.24-61.7zM29.067 111.17a5.5 5.5 0 01-4.269 2.034c-3.018 0-5.487-2.484-5.487-5.502 0-3.017 2.485-5.501 5.487-5.501 1.25 0 2.485.433 3.452 1.234 2.351 1.9 2.718 5.384.817 7.735zm87.119-19.238c-15.843 21.122-49.68 14.003-71.376 15.02 0 0-3.852.234-7.721.867 0 0 1.45-.617 3.335-1.334 15.226-5.301 22.43-6.335 31.685-11.086 17.427-8.869 34.654-28.274 38.24-48.463-6.637 19.422-26.75 36.11-45.077 42.895-12.557 4.635-35.238 9.136-35.238 9.136l-.917-.484c-15.442-7.518-15.91-40.977 12.157-51.78 12.291-4.735 24.048-2.134 37.323-5.302 14.175-3.367 30.568-14.004 37.238-27.874 7.471 22.19 16.46 56.932.35 78.405z" fill="#77bc1f"/></svg>Spring Boot</div>
-      <div class="float-chip chip-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#A41E11" d="M121.8 93.1c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.9-11.5 3.8-17.3 1S13 98.1 6.3 94.9c-3.3-1.6-5-2.9-5-4.2V78s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c0 1.3-1.5 2.7-4.9 4.4z"/><path fill="#D82C20" d="M121.8 80.5C115.1 84 80.4 98.2 73 102.1c-7.4 3.9-11.5 3.8-17.3 1-5.8-2.8-42.7-17.7-49.4-20.9C-.3 79-.5 76.8 6 74.3c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z"/><path fill="#A41E11" d="M121.8 72.5C115.1 76 80.4 90.2 73 94.1c-7.4 3.8-11.5 3.8-17.3 1C49.9 92.3 13 77.4 6.3 74.2c-3.3-1.6-5-2.9-5-4.2V57.3s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9V68c0 1.3-1.5 2.7-4.9 4.5z"/><path fill="#D82C20" d="M121.8 59.8c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 79.6 13 64.7 6.3 61.5s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z"/><path fill="#A41E11" d="M121.8 51c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 70.9 13 56 6.3 52.8c-3.3-1.6-5.1-2.9-5.1-4.2V35.9s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c.1 1.3-1.4 2.6-4.8 4.4z"/><path fill="#D82C20" d="M121.8 38.3C115.1 41.8 80.4 56 73 59.9c-7.4 3.8-11.5 3.8-17.3 1S13 43.3 6.3 40.1s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.8z"/><path fill="#fff" d="M80.4 26.1l-10.8 1.2-2.5 5.8-3.9-6.5-12.5-1.1 9.3-3.4-2.8-5.2 8.8 3.4 8.2-2.7L72 23zM66.5 54.5l-20.3-8.4 29.1-4.4z"/><ellipse fill="#fff" cx="38.4" cy="35.4" rx="15.5" ry="6"/><path fill="#7A0C00" d="M93.3 27.7l17.2 6.8-17.2 6.8z"/><path fill="#AD2115" d="M74.3 35.3l19-7.6v13.6l-1.9.8z"/></svg>Redis</div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#about">01 / 关于我</a>
+      <a href="#flagship">02 / 旗舰产品 GitStarts</a>
+      <a href="#projects">03 / 开源项目矩阵</a>
+      <a href="#stack">04 / 技术栈架构</a>
+      <a href="#activity">05 / GitHub 活跃度</a>
     </div>
   </header>
 
-  <div class="container">
-    <div class="stats reveal">
-      <div class="stat"><div class="num" id="stat-repos">—</div><div class="label">公开仓库</div></div>
-      <div class="stat"><div class="num" id="stat-followers">—</div><div class="label">关注者</div></div>
-      <div class="stat"><div class="num" id="stat-following">—</div><div class="label">正在关注</div></div>
-      <div class="stat"><div class="num">∞</div><div class="label">对代码的热爱</div></div>
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero" aria-label="个人简介">
+      <div>
+        <span class="status-pill"><span class="pulse"></span>ONLINE · CHONGQING UNIVERSITY · 重庆</span>
+        <h1>熊潇华<span class="handle">@xxh11432</span></h1>
+        <div class="hero-sub">
+          <span>Java Backend</span><span class="sep">/</span>
+          <span>AI Agent · RAG</span><span class="sep">/</span>
+          <span>Full-Stack</span><span class="sep">/</span>
+          <span>Android</span>
+        </div>
+        <p class="hero-lead">
+          构建<strong>可验证、可复用、端到端闭环</strong>的软件系统。
+          主力技术栈涵盖 <strong>Spring Boot 3.5 · FastAPI / LangGraph · Qdrant · Next.js 16 · Android Material 3</strong>，
+          开源项目 <strong>GitStarts</strong> 已上线运行。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">探索开源矩阵</a>
+          <a class="btn btn-secondary" href="https://www.gitstars.cn/" target="_blank" rel="noopener noreferrer">
+            在线体验 GitStarts <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/xxh11432" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="hero-meta">
+          <div><span class="k">MAIL</span><button class="copy-inline" id="copyEmailHero" type="button">szhxx777@163.com</button></div>
+          <div><span class="k">BASE</span><span class="v">Chongqing, CN</span></div>
+          <div><span class="k">TIP</span><span class="v">按 ⌘K / Ctrl+K 打开指令面板</span></div>
+        </div>
+      </div>
+
+      <!-- Interactive Terminal -->
+      <div class="terminal" aria-label="交互式终端">
+        <div class="term-head">
+          <div class="term-dots"><i></i><i></i><i></i></div>
+          <span>xxh11432@cqu — bash</span>
+          <span>UTF-8</span>
+        </div>
+        <div class="term-body" id="termBody" aria-live="polite"></div>
+        <form class="term-input-row" id="termForm" autocomplete="off">
+          <span class="term-prompt">❯</span>
+          <input id="termInput" type="text" placeholder="输入 help 查看可用指令…" aria-label="终端命令输入框" spellcheck="false" />
+        </form>
+        <div class="term-chips" aria-label="快捷指令">
+          <button class="term-chip" type="button" data-cmd="help">help</button>
+          <button class="term-chip" type="button" data-cmd="ls">ls</button>
+          <button class="term-chip" type="button" data-cmd="cat gitstarts">cat gitstarts</button>
+          <button class="term-chip" type="button" data-cmd="stack">stack</button>
+          <button class="term-chip" type="button" data-cmd="stats">stats</button>
+          <button class="term-chip" type="button" data-cmd="theme">theme</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telemetry Strip -->
+    <div class="telemetry reveal" aria-label="关键指标">
+      <div class="tele-cell">
+        <div class="tele-label"><span>PUBLIC REPOS</span><span class="tele-badge" id="teleSource">2026-12-27</span></div>
+        <div class="tele-value" id="statRepos">7</div>
+        <div class="tele-sub">含 5 个开源项目仓</div>
+      </div>
+      <div class="tele-cell">
+        <div class="tele-label"><span>TOTAL STARS</span><span class="tele-badge">GITHUB</span></div>
+        <div class="tele-value" id="statStars">7</div>
+        <div class="tele-sub">跨全部公开仓库</div>
+      </div>
+      <div class="tele-cell">
+        <div class="tele-label"><span>CONTRIBUTIONS</span><span class="tele-badge">1Y</span></div>
+        <div class="tele-value" id="statContribs">162</div>
+        <div class="tele-sub">151 Commits · 3 PRs</div>
+      </div>
+      <div class="tele-cell">
+        <div class="tele-label"><span>GITSTARS INDEX</span><span class="tele-badge live">LIVE v2</span></div>
+        <div class="tele-value">3,100</div>
+        <div class="tele-sub">45 语言 · 7 平台 · 11 分类</div>
+      </div>
     </div>
 
+    <!-- 01 About -->
     <section id="about" class="reveal">
       <div class="section-head">
-        <div class="kicker">About Me</div>
-        <h2>关于我</h2>
-      </div>
-      <div class="about-card">
-        <img class="avatar" src="https://xxh11432.github.io/assets/images/jobs.png" alt="avatar" />
         <div>
-          <p>嗨，你好，我是<strong>小熊同学</strong>。热爱编程、摄影、读书、旅行。</p>
-          <p>一名专注于<strong>Java 后端开发</strong>的工程师，主要使用 Spring Boot、Redis、MySQL 等构建服务。</p>
-          <p>我们正在让这个世界变得更加美好，通过代码的重复使用和延展构建完美体系。</p>
-          <p><strong>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</strong></p>
-          <div class="tags">
-            <span class="tag">Java</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">Redis</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">摄影</span>
-            <span class="tag">旅行</span>
+          <div class="section-kicker">01 / PROFILE</div>
+          <h2>关于我</h2>
+        </div>
+        <div class="section-note">CHONGQING, CN · CQU</div>
+      </div>
+      <div class="about-grid">
+        <div class="panel about-main">
+          <div class="avatar-frame">
+            <img src="./assets/images/avatar.jpg" alt="熊潇华 GitHub 头像" loading="lazy" />
+          </div>
+          <div>
+            <p>嗨，你好，我是 <strong>熊潇华（小熊同学）</strong>，就读于 <strong>重庆大学（Chongqing University）</strong>。热爱编程、摄影、读书与旅行。</p>
+            <p>专注 <strong>Java 后端开发</strong>（Spring Boot · Redis · MySQL），并把工程视野延展到 <strong>AI Agent / RAG 检索评测</strong>、<strong>Next.js 16 全栈应用</strong> 以及 <strong>Java / Material 3 原生 Android 客户端</strong>。</p>
+            <div class="quote-block">
+              // philosophy<br />
+              "We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility."
+            </div>
+          </div>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <div class="p-top"><span class="p-idx">P01</span>证据优先</div>
+            <p>无论 RAG 选型对比、代码审查还是简历提炼，每个结论都锚定可追溯证据，缺证据明说「信息不足」。</p>
+          </div>
+          <div class="principle">
+            <div class="p-top"><span class="p-idx">P02</span>端到端闭环</div>
+            <p>从后端建模、向量索引、前端工作台到 Android 客户端与容器部署，倾向亲自打通全链路。</p>
+          </div>
+          <div class="principle">
+            <div class="p-top"><span class="p-idx">P03</span>可观测与克制</div>
+            <p>重视请求追踪、P95 延迟与成本看板；不做多余装饰，只保留能解决真实问题的复杂度。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="product" class="reveal">
+    <!-- 02 Flagship -->
+    <section id="flagship" class="reveal">
       <div class="section-head">
-        <div class="kicker">Live Product</div>
-        <h2>在线产品</h2>
+        <div>
+          <div class="section-kicker">02 / FLAGSHIP PRODUCT</div>
+          <h2>GitStarts · 开源方案决策平台</h2>
+        </div>
+        <div class="section-note">CATALOG v2 · SNAPSHOT 2026-12-27</div>
       </div>
-      <div class="product-card">
-        <div class="product-info">
-          <span class="live-pill"><span class="pulse"></span>已上线 · www.gitstars.cn</span>
-          <h3>GitStarts · 开源方案决策平台</h3>
-          <p>
-            有个想法，先查开源档案。用自然语言描述需求，拿到高契合度候选；AI 深读 README，
-            按 8 个维度做横向对比，每个结论都附证据，证据不足就明说「信息不足」。
-          </p>
-          <ul class="product-points">
-            <li><strong>需求匹配</strong>：硬条件过滤 → 向量召回 → LLM 重排，契合度四分项可解释</li>
-            <li><strong>AI 深读</strong>：README 与 manifest 分块入索引，回答带段落级证据</li>
-            <li><strong>逐格对比</strong>：8 维矩阵、证据抽屉、Markdown 导出与只读分享</li>
-            <li><strong>工程化</strong>：SSE 流式响应、每日配额、成本看板，2 核 2G 可稳定运行</li>
-          </ul>
-          <div class="product-stats">
-            <div><b>2,000</b><span>收录仓库</span></div>
-            <div><b>65</b><span>覆盖语言</span></div>
-            <div><b>7</b><span>聚合平台</span></div>
-            <div><b>8</b><span>对比维度</span></div>
+      <div class="flagship">
+        <div class="flagship-top">
+          <div>
+            <span class="live-badge"><span class="pulse"></span>已上线 · www.gitstars.cn</span>
+            <h3>有个想法，先查开源档案。</h3>
+            <p>
+              从「GitHub 热门仓库聚合」演进为「输入想法 → 语义匹配 → AI 深读 → 横向对比 → 决策沉淀」的一站式开源选型平台。
+              M8 已上线子问题多路召回、加权 RRF 与多 query 交叉编码精排，并附 40 条用例 LLM-as-Judge 评测体系。
+            </p>
+            <div class="flagship-stats">
+              <div class="fs-item"><b>3,100</b><span>收录仓库</span></div>
+              <div class="fs-item"><b>45</b><span>覆盖语言</span></div>
+              <div class="fs-item"><b>7</b><span>聚合平台</span></div>
+              <div class="fs-item"><b>11</b><span>分类体系</span></div>
+              <div class="fs-item"><b>8</b><span>对比维度</span></div>
+            </div>
+            <div class="evidence-callout">
+              <strong>GROUNDED:</strong> 回答与对比矩阵单元格基于 README / manifest / repo_summary 索引段落证据；最终 <code>rank = rerank</code>，体量不参与排序。
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://www.gitstars.cn/" target="_blank" rel="noopener noreferrer">访问在线版 ↗</a>
+              <a class="btn btn-secondary" href="https://github.com/xxh11432/GitStarts" target="_blank" rel="noopener noreferrer">查看源码</a>
+              <a class="btn btn-ghost" href="https://github.com/xxh11432/AppGitstars" target="_blank" rel="noopener noreferrer">Android 端</a>
+            </div>
           </div>
-          <div class="cta">
-            <a class="btn btn-primary" href="https://www.gitstars.cn/" target="_blank" rel="noopener">访问 GitStarts</a>
-            <a class="btn btn-ghost" href="https://github.com/xxh11432/GitStarts" target="_blank" rel="noopener">查看源码</a>
+          <a class="browser-frame" href="https://www.gitstars.cn/" target="_blank" rel="noopener noreferrer" aria-label="打开 GitStarts 在线体验">
+            <div class="browser-bar">
+              <div class="term-dots"><i></i><i></i><i></i></div>
+              <div class="browser-url">https://www.gitstars.cn</div>
+              <span class="mono" style="font-size:0.65rem;color:var(--emerald)">● 200</span>
+            </div>
+            <img src="./assets/images/gitstars-home.png" alt="GitStarts 首页截图：有个想法，先查开源档案" loading="lazy" />
+          </a>
+        </div>
+        <div class="pipeline">
+          <div class="pipeline-label">RAG &amp; COMPARISON PIPELINE · M8 ARCHITECTURE</div>
+          <div class="pipeline-steps">
+            <div class="pipe-step">
+              <div class="s-num">STEP 01</div>
+              <div class="s-name">需求结构化</div>
+              <div class="s-desc">区分硬条件 / 软偏好 / 排除项，禁止臆造许可与部署</div>
+            </div>
+            <div class="pipe-step">
+              <div class="s-num">STEP 02</div>
+              <div class="s-name">子问题拆分</div>
+              <div class="s-desc">英文 query 归一化并拆分同品类子问题并行召回</div>
+            </div>
+            <div class="pipe-step">
+              <div class="s-num">STEP 03</div>
+              <div class="s-name">多路 RRF 融合</div>
+              <div class="s-desc">Qdrant 仓库级向量路 0.8 + BM25 0.2 加权取 Top 60</div>
+            </div>
+            <div class="pipe-step">
+              <div class="s-num">STEP 04</div>
+              <div class="s-name">交叉编码精排</div>
+              <div class="s-desc">bge-reranker-v2-m3 多 query 加权打分输出候选</div>
+            </div>
+            <div class="pipe-step">
+              <div class="s-num">STEP 05</div>
+              <div class="s-name">8 维证据对比</div>
+              <div class="s-desc">逐格证据抽屉、7 天缓存、Markdown 导出与只读分享</div>
+            </div>
           </div>
         </div>
-        <a class="product-shot" href="https://www.gitstars.cn/" target="_blank" rel="noopener">
-          <img src="./assets/images/gitstars-home.png" alt="GitStarts 首页：有个想法，先查开源档案" loading="lazy" />
-          <span class="shot-hint">在线体验 →</span>
-        </a>
       </div>
     </section>
 
-    <section id="skills" class="reveal">
-      <div class="section-head">
-        <div class="kicker">Tech Stack</div>
-        <h2>技术栈</h2>
-      </div>
-      <div class="skills">
-        <div class="skill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z"/><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z"/><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/></svg><span>Java</span></div>
-        <div class="skill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M116.452 6.643a59.104 59.104 0 01-6.837 12.136A64.249 64.249 0 0064.205-.026C28.984-.026 0 28.982 0 64.242a64.316 64.316 0 0019.945 46.562l2.368 2.1a64.22 64.22 0 0041.358 15.122c33.487 0 61.637-26.24 64.021-59.683 1.751-16.371-3.051-37.077-11.24-61.7zM29.067 111.17a5.5 5.5 0 01-4.269 2.034c-3.018 0-5.487-2.484-5.487-5.502 0-3.017 2.485-5.501 5.487-5.501 1.25 0 2.485.433 3.452 1.234 2.351 1.9 2.718 5.384.817 7.735zm87.119-19.238c-15.843 21.122-49.68 14.003-71.376 15.02 0 0-3.852.234-7.721.867 0 0 1.45-.617 3.335-1.334 15.226-5.301 22.43-6.335 31.685-11.086 17.427-8.869 34.654-28.274 38.24-48.463-6.637 19.422-26.75 36.11-45.077 42.895-12.557 4.635-35.238 9.136-35.238 9.136l-.917-.484c-15.442-7.518-15.91-40.977 12.157-51.78 12.291-4.735 24.048-2.134 37.323-5.302 14.175-3.367 30.568-14.004 37.238-27.874 7.471 22.19 16.46 56.932.35 78.405z" fill="#77bc1f"/></svg><span>Spring Boot</span></div>
-        <div class="skill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#A41E11" d="M121.8 93.1c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.9-11.5 3.8-17.3 1S13 98.1 6.3 94.9c-3.3-1.6-5-2.9-5-4.2V78s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c0 1.3-1.5 2.7-4.9 4.4z"/><path fill="#D82C20" d="M121.8 80.5C115.1 84 80.4 98.2 73 102.1c-7.4 3.9-11.5 3.8-17.3 1-5.8-2.8-42.7-17.7-49.4-20.9C-.3 79-.5 76.8 6 74.3c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z"/><path fill="#A41E11" d="M121.8 72.5C115.1 76 80.4 90.2 73 94.1c-7.4 3.8-11.5 3.8-17.3 1C49.9 92.3 13 77.4 6.3 74.2c-3.3-1.6-5-2.9-5-4.2V57.3s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9V68c0 1.3-1.5 2.7-4.9 4.5z"/><path fill="#D82C20" d="M121.8 59.8c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 79.6 13 64.7 6.3 61.5s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z"/><path fill="#A41E11" d="M121.8 51c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 70.9 13 56 6.3 52.8c-3.3-1.6-5.1-2.9-5.1-4.2V35.9s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c.1 1.3-1.4 2.6-4.8 4.4z"/><path fill="#D82C20" d="M121.8 38.3C115.1 41.8 80.4 56 73 59.9c-7.4 3.8-11.5 3.8-17.3 1S13 43.3 6.3 40.1s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.8z"/><path fill="#fff" d="M80.4 26.1l-10.8 1.2-2.5 5.8-3.9-6.5-12.5-1.1 9.3-3.4-2.8-5.2 8.8 3.4 8.2-2.7L72 23zM66.5 54.5l-20.3-8.4 29.1-4.4z"/><ellipse fill="#fff" cx="38.4" cy="35.4" rx="15.5" ry="6"/><path fill="#7A0C00" d="M93.3 27.7l17.2 6.8-17.2 6.8z"/><path fill="#AD2115" d="M74.3 35.3l19-7.6v13.6l-1.9.8z"/></svg><span>Redis</span></div>
-        <div class="skill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957zm-88.605-75.52c-1.453-.027-2.48.156-3.566.395v.199h.195c.695 1.422 1.918 2.34 2.777 3.566l1.98 4.164.199-.195c1.227-.867 1.789-2.25 1.781-4.363-.492-.52-.562-1.164-.992-1.785-.562-.824-1.66-1.289-2.375-1.98zm0 0"/></svg><span>MySQL</span></div>
-        <div class="skill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="11.16" y1="59.21" x2="58.94" y2="56.78" gradientTransform="rotate(.104) scale(1.21905)"><stop offset=".09" stop-color="#fc801d"/><stop offset=".23" stop-color="#b07f61"/><stop offset=".41" stop-color="#577db3"/><stop offset=".53" stop-color="#1e7ce6"/><stop offset=".59" stop-color="#087cfa"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="89.05" y1="54.12" x2="73.12" y2="6.52" gradientTransform="rotate(.104) scale(1.21905)"><stop offset="0" stop-color="#fe2857"/><stop offset=".08" stop-color="#cb3979"/><stop offset=".16" stop-color="#9e4997"/><stop offset=".25" stop-color="#7557b2"/><stop offset=".34" stop-color="#5362c8"/><stop offset=".44" stop-color="#386cda"/><stop offset=".54" stop-color="#2373e8"/><stop offset=".66" stop-color="#1478f2"/><stop offset=".79" stop-color="#0b7bf8"/><stop offset="1" stop-color="#087cfa"/></linearGradient><linearGradient id="c" gradientUnits="userSpaceOnUse" x1="18.72" y1="26.61" x2="78.8" y2="125.99" gradientTransform="rotate(.104) scale(1.21905)"><stop offset="0" stop-color="#fe2857"/><stop offset=".08" stop-color="#fe295f"/><stop offset=".21" stop-color="#ff2d76"/><stop offset=".3" stop-color="#ff318c"/><stop offset=".38" stop-color="#ea3896"/><stop offset=".55" stop-color="#b248ae"/><stop offset=".79" stop-color="#5a63d6"/><stop offset="1" stop-color="#087cfa"/></linearGradient></defs><path fill="url(#a)" d="M23.492 88.027 6.277 74.434 16.41 55.676l15.223 5.094Zm0 0"/><path fill="#087cfa" d="m121.988 36.68-2.105 67.78L74.8 122.517l-24.55-15.849Zm0 0"/><path fill="url(#b)" d="M121.988 36.68 99.68 58.44 71.035 23.297l14.14-15.899Zm0 0"/><path fill="url(#c)" d="m50.25 106.668-35.852 12.957 7.508-26.293 9.727-32.562L4.96 51.848 21.906 5.484l38.301 4.524L99.68 58.44Zm0 0"/><path fill="#000" d="M27.43 27.43h73.14v73.14H27.43Zm0 0"/><path fill="#fff" d="M36.547 86.746h27.43v4.574h-27.43Zm13.691-45.152v-4.996h-13.64v4.996h3.824v17.261h-3.824v5h13.64v-5h-3.816V41.594Zm13.078 22.648a10.802 10.802 0 0 1-5.351-1.219 12.299 12.299 0 0 1-3.559-2.875l3.766-4.207c.687.778 1.484 1.45 2.367 2a4.849 4.849 0 0 0 2.621.73 3.46 3.46 0 0 0 2.668-1.058 5.07 5.07 0 0 0 .977-3.449V36.57h6.093v17.86a12.384 12.384 0 0 1-.668 4.254 7.919 7.919 0 0 1-4.964 4.879 12.097 12.097 0 0 1-4.036.632"/></svg><span>IntelliJ IDEA</span></div>
-        <div class="skill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#F34F29" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 01-13.683 0 9.677 9.677 0 01-2.105-10.521L68.574 47.933l-.002 34.341a9.708 9.708 0 012.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.784-3.778-9.905 0-13.683a9.65 9.65 0 013.167-2.11V47.333a9.581 9.581 0 01-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L41.056 20.333 3.264 58.123a8.133 8.133 0 000 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858a8.135 8.135 0 00-.001-11.501z"/></svg><span>Git</span></div>
-        <div class="skill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M24.5 50.5c-1.5 0-2.5 1.2-2.5 2.7v14.1l-15.9-16c-.8-.8-2.2-1-3.2-.6S1 52.1 1 53.2v20.7c0 1.5 1.5 2.7 3 2.7s3-1.2 3-2.7V59.8l16.1 16c.5.5 1.2.8 1.9.8.3 0 .4-.1.7-.2 1-.4 1.3-1.4 1.3-2.5V53.3c0-1.5-1-2.8-2.5-2.8zm19.7 11.8c-1.4 0-2.7 1.4-2.7 2.8s1.3 2.8 2.7 2.8l6.6.4-1.5 3.7h-8.5l-4.2-7.9 4.3-8.1H50l2.1 4h5.5L54 52.1l-.8-1.1H37.6l-.7 1.2L31 62.5l-.7 1.3.7 1.3 5.8 10.3.8 1.6h15.1l.7-1.7 4.3-9 1.9-4.3h-4.4l-11 .3zM65 50.5c-1.4 0-3 1.3-3 2.7V60h6v-6.7c0-1.5-1.6-2.8-3-2.8zm30.4.3c-1-.4-2.4-.2-3.1.6L76 67.4V53.3c0-1.5-1-2.7-2.5-2.7S71 51.8 71 53.3V74c0 1.1.7 2.1 1.7 2.5.3.1.7.2 1 .2.7 0 1.6-.3 2.1-.8l16.2-16V74c0 1.5 1 2.7 2.5 2.7S97 75.5 97 74V53.3c0-1.1-.6-2.1-1.6-2.5zm21.8 12.8l8.4-8.4c1.1-1.1 1.1-2.8 0-3.8-1.1-1.1-2.8-1.1-3.8 0l-8.4 8.4-8.4-8.4c-1.1-1.1-2.8-1.1-3.8 0-1.1 1.1-1.1 2.8 0 3.8l8.4 8.4-8.4 8.4c-1.1 1.1-1.1 2.8 0 3.8.5.5 1.2.8 1.9.8s1.4-.3 1.9-.8l8.4-8.4 8.4 8.4c.5.5 1.2.8 1.9.8s1.4-.3 1.9-.8c1.1-1.1 1.1-2.8 0-3.8l-8.4-8.4zM62 73.9c0 1.4 1.5 2.7 3 2.7 1.4 0 3-1.3 3-2.7V62h-6v11.9z" fill="#090"/></svg><span>Nginx</span></div>
-        <div class="skill"><img src="https://xxh11432.github.io/assets/images/github.webp" alt="GitHub" /><span>GitHub</span></div>
-      </div>
-    </section>
-
+    <!-- 03 Open Source Matrix -->
     <section id="projects" class="reveal">
       <div class="section-head">
-        <div class="kicker">Open Source</div>
-        <h2>开源项目</h2>
+        <div>
+          <div class="section-kicker">03 / OPEN SOURCE MATRIX</div>
+          <h2>开源项目</h2>
+        </div>
+        <div class="section-note">ALL 5 PUBLIC PROJECT REPOSITORIES</div>
       </div>
-      <div class="project-grid">
-        <div class="project">
-          <div class="project-head">
-            <span class="project-icon">
-              <svg viewBox="0 0 16 16"><path d="M8 1.1l2.09 4.24 4.68.68-3.39 3.3.8 4.66L8 11.78l-4.18 2.2.8-4.66-3.39-3.3 4.68-.68z"/></svg>
-            </span>
-            <div class="project-title">
-              <h3>GitStarts</h3>
-              <div class="project-sub">开源方案匹配与对比平台 · 已上线</div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="按类别筛选项目">
+          <button class="filter-tab active" type="button" data-filter="all">全部 <span class="count">5</span></button>
+          <button class="filter-tab" type="button" data-filter="ai">AI · 全栈 <span class="count">1</span></button>
+          <button class="filter-tab" type="button" data-filter="mobile">客户端 <span class="count">1</span></button>
+          <button class="filter-tab" type="button" data-filter="skill">Agent Skills <span class="count">3</span></button>
+        </div>
+        <div class="section-note">点击卡片链接直达 GitHub 仓库</div>
+      </div>
+
+      <div class="proj-grid" id="projGrid">
+        <!-- GitStarts -->
+        <article class="proj-card featured" data-cat="ai">
+          <div class="proj-top">
+            <span class="proj-exhibit">PROJ 01 · FLAGSHIP</span>
+            <span class="proj-status live">● LIVE</span>
+          </div>
+          <div class="proj-title-row">
+            <h3>GitStarts</h3>
+            <div class="proj-meta">
+              <span><i class="lang-dot" style="background:#3b82f6"></i>Python / Java / TS</span>
+              <span>★ <span data-stars-repo="GitStarts">3</span></span>
             </div>
           </div>
-          <p>
-            从「GitHub 热门仓库聚合」升级为「输入想法 → 匹配项目 → AI 深读 → 横向对比 → 决策沉淀」：
-            混合召回给出可解释的契合度分解，8 维逐格证据对比，收藏 / 历史 / 分享 / 导出完整沉淀选型过程。
+          <p class="proj-desc">
+            AI 开源方案匹配与对比平台。Spring Boot 3.5（账号 / 配额 / 检索）与 FastAPI + LangGraph（唯一模型出口 / 召回重排 / SSE）严格解耦，配合 Next.js 16 + React 19 + shadcn/ui、<code>⌘K</code> 命令面板、对比篮与 <code>/ops</code> 成本看板。
           </p>
-          <div class="project-tags">
-            <span>Java 17</span>
-            <span>Spring Boot 3.5</span>
-            <span>Next.js 16</span>
-            <span>FastAPI · LangGraph</span>
-            <span>Qdrant</span>
-            <span>MySQL · Redis</span>
-            <span>Docker Compose</span>
+          <div class="proj-tags">
+            <span>Java 17</span><span>Spring Boot 3.5</span><span>Python 3.12</span><span>FastAPI</span><span>LangGraph</span><span>Qdrant</span><span>Next.js 16</span><span>MySQL 8</span><span>Redis 7</span><span>Docker Compose</span>
           </div>
-          <div class="project-links">
-            <a class="project-link" href="https://www.gitstars.cn/" target="_blank" rel="noopener">在线体验 →</a>
-            <a class="project-link" href="https://github.com/xxh11432/GitStarts" target="_blank" rel="noopener">查看仓库 →</a>
+          <div class="proj-foot">
+            <a class="proj-link primary" href="https://www.gitstars.cn/" target="_blank" rel="noopener noreferrer">在线体验 ↗</a>
+            <a class="proj-link" href="https://github.com/xxh11432/GitStarts" target="_blank" rel="noopener noreferrer">查看源码 →</a>
+            <a class="proj-link" href="https://github.com/xxh11432/GitStarts/blob/main/doc/eval/judge40-final.md" target="_blank" rel="noopener noreferrer">评测报告 →</a>
+          </div>
+        </article>
+
+        <!-- AppGitstars -->
+        <article class="proj-card" data-cat="mobile">
+          <div class="proj-top">
+            <span class="proj-exhibit">PROJ 02 · ANDROID</span>
+            <span class="proj-status prep">STAGE 16 PREP</span>
+          </div>
+          <div class="proj-title-row">
+            <h3>AppGitstars</h3>
+            <div class="proj-meta">
+              <span><i class="lang-dot" style="background:#f59e0b"></i>Java 17</span>
+              <span>★ <span data-stars-repo="AppGitstars">0</span></span>
+            </div>
+          </div>
+          <p class="proj-desc">
+            GitStars 原生 Android 客户端（Material 3 / ViewBinding / API 26+）。已完成榜单发现、AI 流式聊天、对比矩阵与只读分享撤销、PKCE GitHub OAuth、邮箱验证码登录，会话使用 Android Keystore + AES-GCM 加密存储；阶段 16 本地回归完成，待外部联调与正式签名放行。
+          </p>
+          <div class="proj-tags">
+            <span>Java 17</span><span>Material 3</span><span>AndroidX Nav</span><span>PKCE OAuth</span><span>Keystore AES-GCM</span>
+          </div>
+          <div class="proj-foot">
+            <a class="proj-link" href="https://github.com/xxh11432/AppGitstars" target="_blank" rel="noopener noreferrer">查看源码 →</a>
+            <a class="proj-link" href="https://github.com/xxh11432/AppGitstars/blob/main/docs/%E9%98%B6%E6%AE%B5-16-%E5%8F%91%E5%B8%83%E5%87%86%E5%A4%87%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%8A%A5%E5%91%8A.md" target="_blank" rel="noopener noreferrer">回归报告 →</a>
+          </div>
+        </article>
+
+        <!-- resume-skills -->
+        <article class="proj-card" data-cat="skill">
+          <div class="proj-top">
+            <span class="proj-exhibit">PROJ 03 · AGENT SKILLS</span>
+            <span class="proj-status active">ACTIVE</span>
+          </div>
+          <div class="proj-title-row">
+            <h3>resume-skills</h3>
+            <div class="proj-meta">
+              <span><i class="lang-dot" style="background:#f97316"></i>HTML / Python</span>
+              <span>★ <span data-stars-repo="resume-skills">1</span></span>
+            </div>
+          </div>
+          <p class="proj-desc">
+            面向求职与面试准备的 Agent Skill 集合：集成 <code>resume-master</code>（简历访谈 + 项目直读 + 三岗位定制）以及 <code>backend-grilling</code>、<code>fullstack-grilling</code>、<code>agent-grilling</code> 三套连环追问模拟技术面技能。
+          </p>
+          <div class="proj-tags">
+            <span>resume-master</span><span>backend-grilling</span><span>fullstack-grilling</span><span>agent-grilling</span>
+          </div>
+          <div class="proj-foot">
+            <a class="proj-link" href="https://github.com/xxh11432/resume-skills" target="_blank" rel="noopener noreferrer">查看源码 →</a>
+          </div>
+        </article>
+
+        <!-- resume-master -->
+        <article class="proj-card" data-cat="skill">
+          <div class="proj-top">
+            <span class="proj-exhibit">PROJ 04 · AGENT SKILL</span>
+            <span class="proj-status active">ACTIVE</span>
+          </div>
+          <div class="proj-title-row">
+            <h3>resume-master</h3>
+            <div class="proj-meta">
+              <span><i class="lang-dot" style="background:#f97316"></i>HTML / Python</span>
+              <span>★ <span data-stars-repo="resume-master">0</span></span>
+            </div>
+          </div>
+          <p class="proj-desc">
+            独立版 HTML 简历撰写与 PDF 导出 Skill。先建立事实证据台账再动笔，强制 PDF 拆图校验视觉排版，通过页数脚本死守恰好一页；支持后端 / 全栈 / Agent 三岗位变体与极简纯白 / 极客风尚 / 蓝白商务三套样式。
+          </p>
+          <div class="proj-tags">
+            <span>SKILL.md</span><span>HTML → PDF</span><span>证据台账</span><span>3 岗位版本</span>
+          </div>
+          <div class="proj-foot">
+            <a class="proj-link" href="https://github.com/xxh11432/resume-master" target="_blank" rel="noopener noreferrer">查看源码 →</a>
+          </div>
+        </article>
+
+        <!-- code-review-skill -->
+        <article class="proj-card" data-cat="skill">
+          <div class="proj-top">
+            <span class="proj-exhibit">PROJ 05 · AGENT SKILL</span>
+            <span class="proj-status active">MIT</span>
+          </div>
+          <div class="proj-title-row">
+            <h3>code-review-skill</h3>
+            <div class="proj-meta">
+              <span><i class="lang-dot" style="background:#8b949e"></i>Markdown</span>
+              <span>★ <span data-stars-repo="code-review-skill">1</span></span>
+            </div>
+          </div>
+          <p class="proj-desc">
+            面向 Trae / Claude Code / Codex 的结构化代码审查技能。坚持先读 diff 与上下文、Blocker/Major/Minor/Nit 分级 + 置信度门槛、子代理交叉校验过滤误报，并支持按用户勾选逐项修复复审闭环。
+          </p>
+          <div class="proj-tags">
+            <span>SKILL.md</span><span>误报过滤</span><span>子代理复核</span><span>MIT License</span>
+          </div>
+          <div class="proj-foot">
+            <a class="proj-link" href="https://github.com/xxh11432/code-review-skill" target="_blank" rel="noopener noreferrer">查看源码 →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Language Breakdown -->
+      <div class="lang-card" aria-label="代码语言分布">
+        <div class="lang-card-head">
+          <span>LANGUAGE DISTRIBUTION · EXCLUDING PROFILE REPO</span>
+          <span id="langTotal">TOTAL 2.82 MB</span>
+        </div>
+        <div class="lang-bar" id="langBar">
+          <span style="width:53.7%;background:#f59e0b" title="Java 53.7%"></span>
+          <span style="width:27.1%;background:#3b82f6" title="Python 27.1%"></span>
+          <span style="width:14.4%;background:#38bdf8" title="TypeScript 14.4%"></span>
+          <span style="width:4.0%;background:#f97316" title="HTML 4.0%"></span>
+          <span style="width:0.8%;background:#8b949e" title="Other 0.8%"></span>
+        </div>
+        <div class="lang-legend" id="langLegend">
+          <span><i class="lang-dot" style="background:#f59e0b"></i><b>Java</b><em>53.7%</em></span>
+          <span><i class="lang-dot" style="background:#3b82f6"></i><b>Python</b><em>27.1%</em></span>
+          <span><i class="lang-dot" style="background:#38bdf8"></i><b>TypeScript</b><em>14.4%</em></span>
+          <span><i class="lang-dot" style="background:#f97316"></i><b>HTML</b><em>4.0%</em></span>
+          <span><i class="lang-dot" style="background:#8b949e"></i><b>Other</b><em>0.8%</em></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Tech Stack -->
+    <section id="stack" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 / ARCHITECTURE STACK</div>
+          <h2>技术栈</h2>
+        </div>
+        <div class="section-note">GROUNDED IN PUBLIC REPOS</div>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-col">
+          <div class="stack-col-head"><i class="stack-dot" style="background:#f59e0b"></i>BACKEND CORE</div>
+          <ul class="stack-list">
+            <li>Java 17<span>PRIMARY</span></li>
+            <li>Spring Boot 3.5<span>API</span></li>
+            <li>MyBatis-Plus<span>ORM</span></li>
+            <li>Spring Security<span>AUTH</span></li>
+            <li>MySQL 8.0<span>DB</span></li>
+            <li>Redis 7<span>CACHE</span></li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head"><i class="stack-dot" style="background:#3b82f6"></i>AI &amp; RAG</div>
+          <ul class="stack-list">
+            <li>Python 3.12<span>RUNTIME</span></li>
+            <li>FastAPI<span>GATEWAY</span></li>
+            <li>LangGraph<span>AGENT</span></li>
+            <li>Qdrant<span>VECTOR</span></li>
+            <li>bge-m3 / Rerank<span>RETRIEVE</span></li>
+            <li>LLM-as-Judge<span>EVAL</span></li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head"><i class="stack-dot" style="background:#10b981"></i>WEB &amp; ANDROID</div>
+          <ul class="stack-list">
+            <li>Next.js 16<span>SSR</span></li>
+            <li>React 19<span>UI</span></li>
+            <li>TypeScript<span>TYPE</span></li>
+            <li>Tailwind / shadcn<span>DESIGN</span></li>
+            <li>Android API 26+<span>MOBILE</span></li>
+            <li>Material 3 / XML<span>NATIVE</span></li>
+          </ul>
+        </div>
+        <div class="stack-col">
+          <div class="stack-col-head"><i class="stack-dot" style="background:#8b949e"></i>INFRA &amp; OPS</div>
+          <ul class="stack-list">
+            <li>Docker Compose<span>DEPLOY</span></li>
+            <li>Nginx<span>GATEWAY</span></li>
+            <li>GitHub Actions<span>CI/CD</span></li>
+            <li>Linux / Shell<span>HOST</span></li>
+            <li>X-Request-Id<span>TRACE</span></li>
+            <li>Git / uv / Gradle<span>TOOL</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Activity Heatmap -->
+    <section id="activity" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">05 / CONTRIBUTION LEDGER</div>
+          <h2>GitHub 活跃度</h2>
+        </div>
+        <div class="section-note">RECENT 16 WEEKS · SELF-RENDERED</div>
+      </div>
+      <div class="activity-card">
+        <div class="activity-top">
+          <div class="activity-stats">
+            <span>年度贡献 <b>162</b></span>
+            <span>Commits <b>151</b></span>
+            <span>PRs <b>3</b></span>
+            <span>活跃天数 <b>19d</b></span>
+            <span>当前/最长连击 <b>3d / 5d</b></span>
+          </div>
+          <div class="mono" style="font-size:0.72rem;color:var(--accent)" id="heatHoverInfo">悬停格子查看当日记录</div>
+        </div>
+        <div class="activity-body">
+          <div class="heat-scroll">
+            <div class="heat-wrap">
+              <div class="heat-days" aria-hidden="true">
+                <span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span>
+              </div>
+              <div class="heatmap" id="heatmap" role="img" aria-label="近 16 周 GitHub 贡献热力图"></div>
+            </div>
+          </div>
+          <div class="activity-side">
+            <div class="side-title">PEAK ACTIVITY DAYS · RECENT 16W</div>
+            <div class="peak-list" id="peakList"></div>
+            <div class="activity-side-link">
+              完整 3D 贡献图与贪吃蛇动画见 <a href="https://github.com/xxh11432" target="_blank" rel="noopener noreferrer">github.com/xxh11432 →</a>
+            </div>
           </div>
         </div>
-        <a class="project" href="https://github.com/xxh11432/code-review-skill" target="_blank" rel="noopener">
-          <div class="project-head">
-            <span class="project-icon">
-              <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            </span>
-            <div class="project-title">
-              <h3>code-review-skill</h3>
-              <div class="project-sub">AI Coding Agent · Skill</div>
-            </div>
+        <div class="heat-foot">
+          <span>数据快照：2026-09-07 — 2026-12-27（零外部代理请求）</span>
+          <div class="heat-legend">
+            <span>少</span>
+            <i style="background:var(--heat-0)"></i>
+            <i style="background:var(--heat-1)"></i>
+            <i style="background:var(--heat-2)"></i>
+            <i style="background:var(--heat-3)"></i>
+            <i style="background:var(--heat-4)"></i>
+            <span>多</span>
           </div>
-          <p>面向 AI 编码助手的代码审查技能：范围确认 → 上下文收集 → 多轮检查 → 误报过滤，输出带行号定位的分级问题表，并支持勾选修复闭环。</p>
-          <div class="project-tags">
-            <span>SKILL.md</span>
-            <span>Code Review</span>
-            <span>误报过滤</span>
-            <span>MIT</span>
-          </div>
-          <span class="project-link">查看仓库 →</span>
-        </a>
+        </div>
       </div>
     </section>
-
-    <section id="github" class="reveal">
-      <div class="github-card">
-        <h2>在我的 GitHub 上发现更多</h2>
-        <p>项目、代码实验与开源贡献，欢迎一起交流学习。</p>
-        <a class="btn btn-primary" href="https://github.com/xxh11432" target="_blank" rel="noopener">前往 GitHub</a>
-      </div>
-    </section>
-  </div>
+  </main>
 
   <footer>
-    <div class="container">
-      <div class="socials">
-        <a href="https://github.com/xxh11432" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
+    <div class="container foot-inner">
+      <span>© 2026 熊潇华 · xxh11432</span>
+      <div class="foot-links">
+        <a href="https://github.com/xxh11432" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.gitstars.cn/" target="_blank" rel="noopener noreferrer">GitStarts</a>
+        <button id="copyEmailFoot" type="button">szhxx777@163.com</button>
+        <a href="https://github.com/xxh11432/xxh11432.github.io" target="_blank" rel="noopener noreferrer">源码</a>
+        <a href="#top">↑ 顶部</a>
       </div>
-      <p>© 2026 小熊同学 · 用 <span class="heart">♥</span> 构建 · <a href="https://www.gitstars.cn/" target="_blank" rel="noopener">GitStarts</a> · <a href="https://github.com/xxh11432/xxh11432.github.io" target="_blank" rel="noopener">本仓库</a></p>
     </div>
   </footer>
 
-<script>
-  // 打字机效果
-  (function () {
-    const phrases = ["Java 后端开发", "Spring Boot 爱好者", "Redis & MySQL", "GitStarts 作者", "喜欢旅行"];
-    const el = document.getElementById("typed");
-    let pi = 0, ci = 0, deleting = false;
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <span>⌘</span>
+        <input id="cmdInput" type="text" placeholder="搜索项目、跳转区块或执行指令…" autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-foot">
+        <span>↑↓ 选择 · Enter 执行</span>
+        <span>xxh11432.github.io</span>
+      </div>
+    </div>
+  </div>
 
-    function tick() {
-      const word = phrases[pi];
-      if (!deleting) {
-        ci++;
-        el.innerHTML = word.slice(0, ci) + '<span class="cursor"></span>';
-        if (ci === word.length) { deleting = true; setTimeout(tick, 1600); return; }
-        setTimeout(tick, 120);
-      } else {
-        ci--;
-        el.innerHTML = word.slice(0, ci) + '<span class="cursor"></span>';
-        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
-        setTimeout(tick, 60);
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const EMAIL = "szhxx777@163.com";
+
+      /* ---- Verified snapshot from 2026-12-27 ---- */
+      const RECENT_DAYS = [
+        ["2026-09-07",0],["2026-09-08",0],["2026-09-09",0],["2026-09-10",0],["2026-09-11",0],["2026-09-12",0],["2026-09-13",0],
+        ["2026-09-14",0],["2026-09-15",0],["2026-09-16",0],["2026-09-17",0],["2026-09-18",0],["2026-09-19",0],["2026-09-20",0],
+        ["2026-09-21",0],["2026-09-22",0],["2026-09-23",0],["2026-09-24",0],["2026-09-25",0],["2026-09-26",0],["2026-09-27",0],
+        ["2026-09-28",0],["2026-09-29",0],["2026-09-30",0],["2026-10-01",0],["2026-10-02",0],["2026-10-03",0],["2026-10-04",0],
+        ["2026-10-05",0],["2026-10-06",0],["2026-10-07",0],["2026-10-08",0],["2026-10-09",0],["2026-10-10",0],["2026-10-11",0],
+        ["2026-10-12",0],["2026-10-13",12],["2026-10-14",0],["2026-10-15",0],["2026-10-16",0],["2026-10-17",0],["2026-10-18",0],
+        ["2026-10-19",0],["2026-10-20",0],["2026-10-21",0],["2026-10-22",0],["2026-10-23",7],["2026-10-24",32],["2026-10-25",9],
+        ["2026-10-26",2],["2026-10-27",8],["2026-10-28",0],["2026-10-29",7],["2026-10-30",2],["2026-10-31",0],["2026-11-01",2],
+        ["2026-11-02",0],["2026-11-03",0],["2026-11-04",0],["2026-11-05",0],["2026-11-06",0],["2026-11-07",0],["2026-11-08",0],
+        ["2026-11-09",0],["2026-11-10",0],["2026-11-11",0],["2026-11-12",0],["2026-11-13",1],["2026-11-14",9],["2026-11-15",6],
+        ["2026-11-16",0],["2026-11-17",2],["2026-11-18",0],["2026-11-19",0],["2026-11-20",0],["2026-11-21",0],["2026-11-22",0],
+        ["2026-11-23",0],["2026-11-24",0],["2026-11-25",0],["2026-11-26",0],["2026-11-27",0],["2026-11-28",0],["2026-11-29",1],
+        ["2026-11-30",0],["2026-12-01",0],["2026-12-02",0],["2026-12-03",1],["2026-12-04",0],["2026-12-05",0],["2026-12-06",0],
+        ["2026-12-07",0],["2026-12-08",0],["2026-12-09",0],["2026-12-10",0],["2026-12-11",0],["2026-12-12",0],["2026-12-13",0],
+        ["2026-12-14",0],["2026-12-15",0],["2026-12-16",0],["2026-12-17",0],["2026-12-18",0],["2026-12-19",0],["2026-12-20",0],
+        ["2026-12-21",0],["2026-12-22",0],["2026-12-23",0],["2026-12-24",7],["2026-12-25",39],["2026-12-26",14],["2026-12-27",0]
+      ];
+
+      /* ---- Toast ---- */
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
       }
-    }
-    tick();
-  })();
 
-  // 滚动出现动画
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      function copyEmail() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(
+            () => showToast("已复制 " + EMAIL),
+            () => showToast(EMAIL)
+          );
+        } else {
+          showToast(EMAIL);
+        }
+      }
+      document.getElementById("copyEmailHero").addEventListener("click", copyEmail);
+      document.getElementById("copyEmailFoot").addEventListener("click", copyEmail);
 
-  // 拉取 GitHub 统计数据（失败时保持占位符）
-  fetch("https://api.github.com/users/xxh11432")
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((d) => {
-      const set = (id, v) => { if (v != null) document.getElementById(id).textContent = v; };
-      set("stat-repos", d.public_repos);
-      set("stat-followers", d.followers);
-      set("stat-following", d.following);
-    })
-    .catch(() => {});
-</script>
+      /* ---- Theme Toggle ---- */
+      const themeIcon = document.getElementById("themeIcon");
+      const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeIcon.innerHTML = theme === "light" ? MOON_SVG : SUN_SVG;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#f6f8fb" : "#07090d");
+        try { localStorage.setItem("xxh-theme", theme); } catch (e) {}
+      }
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute("data-theme") || "dark";
+        const next = cur === "dark" ? "light" : "dark";
+        applyTheme(next);
+        showToast("已切换至" + (next === "light" ? "浅色蓝图" : "暗黑终端") + "主题");
+        return next;
+      }
+      applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      /* ---- Mobile Drawer ---- */
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      mobileBtn.addEventListener("click", () => {
+        const open = mobileDrawer.classList.toggle("open");
+        mobileBtn.setAttribute("aria-expanded", String(open));
+      });
+      mobileDrawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ---- Project Filter Tabs ---- */
+      const tabs = document.querySelectorAll(".filter-tab");
+      const cards = document.querySelectorAll(".proj-card");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const filter = tab.dataset.filter;
+          cards.forEach((card) => {
+            const match = filter === "all" || card.dataset.cat === filter;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      /* ---- Contribution Heatmap ---- */
+      const heatEl = document.getElementById("heatmap");
+      const heatInfo = document.getElementById("heatHoverInfo");
+      RECENT_DAYS.forEach(([date, count]) => {
+        const cell = document.createElement("div");
+        cell.className = "heat-cell";
+        if (count >= 20) cell.classList.add("l4");
+        else if (count >= 10) cell.classList.add("l3");
+        else if (count >= 5) cell.classList.add("l2");
+        else if (count >= 1) cell.classList.add("l1");
+        cell.title = date + " · " + count + " 次贡献";
+        cell.addEventListener("mouseenter", () => {
+          heatInfo.textContent = date + " · " + count + " 次贡献";
+        });
+        heatEl.appendChild(cell);
+      });
+
+      const peakListEl = document.getElementById("peakList");
+      RECENT_DAYS.slice()
+        .filter(([, c]) => c > 0)
+        .sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))
+        .slice(0, 4)
+        .forEach(([date, count]) => {
+          const row = document.createElement("div");
+          row.className = "peak-item";
+          row.innerHTML = '<span class="pd">' + date + '</span><span class="pc">' + count + ' contributions</span>';
+          peakListEl.appendChild(row);
+        });
+
+      /* ---- Interactive Terminal ---- */
+      const termBody = document.getElementById("termBody");
+      const termForm = document.getElementById("termForm");
+      const termInput = document.getElementById("termInput");
+      const history = [];
+      let histIdx = -1;
+
+      function escHtml(s) {
+        return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function appendLine(html) {
+        const div = document.createElement("div");
+        div.className = "term-line";
+        div.innerHTML = html;
+        termBody.appendChild(div);
+        termBody.scrollTop = termBody.scrollHeight;
+      }
+
+      const COMMANDS = {
+        help: () => [
+          '<span class="term-accent">可用指令：</span>',
+          '  whoami             查看身份信息',
+          '  ls                 列出全部开源仓库',
+          '  cat &lt;repo&gt;         查看仓库摘要 (gitstarts / appgitstars / resume-skills / resume-master / code-review)',
+          '  stack              显示核心技术栈',
+          '  stats              显示 GitHub 统计快照',
+          '  contact            复制邮箱地址',
+          '  open gitstarts     新窗口打开 www.gitstars.cn',
+          '  theme              切换深/浅色主题',
+          '  clear              清空终端'
+        ].join("\n"),
+        whoami: () => '<span class="term-amber">熊潇华</span> (@xxh11432)\nChongqing University · 重庆, CN\nFocus: Java Backend · AI Agent / RAG · Full-Stack · Android',
+        ls: () => [
+          '<span class="term-accent">DIR   NAME                 STATUS        LANG</span>',
+          '01    GitStarts            <span class="term-prompt">LIVE</span>          Python / Java / TS',
+          '02    AppGitstars          <span class="term-amber">STAGE 16</span>      Java 17 / Android',
+          '03    resume-skills        ACTIVE        HTML / Python',
+          '04    resume-master        ACTIVE        HTML / Python',
+          '05    code-review-skill    MIT           Markdown'
+        ].join("\n"),
+        stack: () => [
+          'BACKEND : Java 17 · Spring Boot 3.5 · MyBatis-Plus · MySQL 8 · Redis 7',
+          'AI/RAG  : Python 3.12 · FastAPI · LangGraph · Qdrant · bge-m3 / Rerank',
+          'CLIENT  : Next.js 16 · React 19 · TypeScript · Android (Material 3)',
+          'INFRA   : Docker Compose · Nginx · GitHub Actions · X-Request-Id'
+        ].join("\n"),
+        stats: () => {
+          const r = document.getElementById("statRepos").textContent;
+          const s = document.getElementById("statStars").textContent;
+          const c = document.getElementById("statContribs").textContent;
+          return 'repos: ' + r + ' | stars: ' + s + ' | contributions(1y): ' + c + '\ngitstars index: 3,100 repos · 45 langs · 7 platforms · 8 dims';
+        },
+        "cat gitstarts": () => '<span class="term-accent">GitStarts</span> · https://www.gitstars.cn/\nAI 开源方案决策平台：子问题多路召回 + 加权 RRF(0.8/0.2) + bge-reranker-v2-m3 + 8 维逐格证据对比。',
+        "cat appgitstars": () => '<span class="term-accent">AppGitstars</span> · https://github.com/xxh11432/AppGitstars\nGitStars 原生 Android 客户端：Material 3 / PKCE OAuth / Keystore AES-GCM 会话加密 / 阶段 16 本地回归完成。',
+        "cat resume-skills": () => '<span class="term-accent">resume-skills</span> · https://github.com/xxh11432/resume-skills\nAgent Skill 集合：resume-master + backend/fullstack/agent-grilling 模拟面试技能。',
+        "cat resume-master": () => '<span class="term-accent">resume-master</span> · https://github.com/xxh11432/resume-master\n独立版 HTML 简历撰写与一页 PDF 导出 Skill，支持三岗位变体与三套风格。',
+        "cat code-review": () => '<span class="term-accent">code-review-skill</span> · https://github.com/xxh11432/code-review-skill\n证据驱动的代码审查 Skill：分级 + 置信度 + 子代理交叉校验误报过滤 + 修复闭环。',
+        "cat code-review-skill": () => COMMANDS["cat code-review"](),
+        contact: () => { copyEmail(); return "Email copied: " + EMAIL; },
+        "open gitstarts": () => {
+          window.open("https://www.gitstars.cn/", "_blank", "noopener,noreferrer");
+          return "Opening https://www.gitstars.cn/ ...";
+        },
+        theme: () => "Switched theme -> " + toggleTheme(),
+      };
+
+      function runCommand(raw) {
+        const cmd = raw.trim();
+        if (!cmd) return;
+        history.unshift(cmd);
+        histIdx = -1;
+        if (cmd.toLowerCase() === "clear") {
+          termBody.innerHTML = "";
+          return;
+        }
+        appendLine('<span class="term-prompt">❯</span> <span class="term-cmd">' + escHtml(cmd) + '</span>');
+        const handler = COMMANDS[cmd.toLowerCase()];
+        if (handler) {
+          appendLine(handler());
+        } else {
+          appendLine('<span class="term-dim">command not found:</span> ' + escHtml(cmd) + '\n输入 <span class="term-accent">help</span> 查看可用指令。');
+        }
+      }
+
+      /* Initial compact boot readout */
+      appendLine('<span class="term-dim">[boot] xxh11432-ledger v2.0 · snapshot 2026-12-27</span>');
+      appendLine('<span class="term-prompt">❯</span> <span class="term-cmd">whoami</span>\n<span class="term-amber">熊潇华</span> (@xxh11432) · Chongqing University\n5 open-source repos · <span class="term-prompt">gitstars.cn ONLINE</span>');
+      appendLine('<span class="term-dim">提示：点击下方快捷标签或输入 help 开始交互</span>');
+
+      termForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runCommand(termInput.value);
+        termInput.value = "";
+      });
+      termInput.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp" && history.length) {
+          histIdx = Math.min(history.length - 1, histIdx + 1);
+          termInput.value = history[histIdx];
+          e.preventDefault();
+        } else if (e.key === "ArrowDown") {
+          histIdx = Math.max(-1, histIdx - 1);
+          termInput.value = histIdx === -1 ? "" : history[histIdx];
+          e.preventDefault();
+        }
+      });
+      document.querySelectorAll(".term-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          runCommand(chip.dataset.cmd);
+          termInput.focus();
+        });
+      });
+
+      /* ---- Command Palette (⌘K / Ctrl+K) ---- */
+      const cmdBackdrop = document.getElementById("cmdBackdrop");
+      const cmdInput = document.getElementById("cmdInput");
+      const cmdList = document.getElementById("cmdList");
+      const paletteActions = [
+        { title: "访问 GitStarts 在线版", meta: "www.gitstars.cn", run: () => window.open("https://www.gitstars.cn/", "_blank", "noopener,noreferrer") },
+        { title: "GitStarts 仓库", meta: "AI · 全栈", run: () => window.open("https://github.com/xxh11432/GitStarts", "_blank", "noopener,noreferrer") },
+        { title: "AppGitstars 仓库", meta: "Android", run: () => window.open("https://github.com/xxh11432/AppGitstars", "_blank", "noopener,noreferrer") },
+        { title: "resume-skills 仓库", meta: "Agent Skills", run: () => window.open("https://github.com/xxh11432/resume-skills", "_blank", "noopener,noreferrer") },
+        { title: "resume-master 仓库", meta: "Agent Skill", run: () => window.open("https://github.com/xxh11432/resume-master", "_blank", "noopener,noreferrer") },
+        { title: "code-review-skill 仓库", meta: "MIT", run: () => window.open("https://github.com/xxh11432/code-review-skill", "_blank", "noopener,noreferrer") },
+        { title: "跳转到 01 / 关于我", meta: "#about", run: () => location.hash = "#about" },
+        { title: "跳转到 02 / 旗舰产品", meta: "#flagship", run: () => location.hash = "#flagship" },
+        { title: "跳转到 03 / 开源矩阵", meta: "#projects", run: () => location.hash = "#projects" },
+        { title: "跳转到 04 / 技术栈", meta: "#stack", run: () => location.hash = "#stack" },
+        { title: "跳转到 05 / GitHub 活跃度", meta: "#activity", run: () => location.hash = "#activity" },
+        { title: "切换深浅色主题", meta: "THEME", run: toggleTheme },
+        { title: "复制邮箱 " + EMAIL, meta: "COPY", run: copyEmail },
+        { title: "聚焦交互终端", meta: "TERM", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => termInput.focus(), 250); } },
+        { title: "打开 GitHub 主页", meta: "github.com/xxh11432", run: () => window.open("https://github.com/xxh11432", "_blank", "noopener,noreferrer") }
+      ];
+      let filtered = paletteActions.slice();
+      let selIdx = 0;
+
+      function renderCmdList() {
+        const q = cmdInput.value.trim().toLowerCase();
+        filtered = paletteActions.filter((a) => !q || a.title.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q));
+        if (selIdx >= filtered.length) selIdx = 0;
+        cmdList.innerHTML = "";
+        if (!filtered.length) {
+          cmdList.innerHTML = '<div class="cmd-item" style="color:var(--dim);pointer-events:none">未找到匹配指令</div>';
+          return;
+        }
+        filtered.forEach((item, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cmd-item" + (i === selIdx ? " selected" : "");
+          btn.innerHTML = '<span>' + escHtml(item.title) + '</span><span class="cmd-meta">' + escHtml(item.meta) + '</span>';
+          btn.addEventListener("click", () => { closeCmd(); item.run(); });
+          cmdList.appendChild(btn);
+        });
+      }
+      function openCmd() {
+        cmdBackdrop.classList.add("open");
+        cmdInput.value = "";
+        selIdx = 0;
+        renderCmdList();
+        setTimeout(() => cmdInput.focus(), 20);
+      }
+      function closeCmd() { cmdBackdrop.classList.remove("open"); }
+
+      document.getElementById("openCmd").addEventListener("click", openCmd);
+      cmdBackdrop.addEventListener("click", (e) => { if (e.target === cmdBackdrop) closeCmd(); });
+      cmdInput.addEventListener("input", () => { selIdx = 0; renderCmdList(); });
+      cmdInput.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" && filtered.length) {
+          selIdx = (selIdx + 1) % filtered.length;
+          renderCmdList();
+          e.preventDefault();
+        } else if (e.key === "ArrowUp" && filtered.length) {
+          selIdx = (selIdx - 1 + filtered.length) % filtered.length;
+          renderCmdList();
+          e.preventDefault();
+        } else if (e.key === "Enter" && filtered[selIdx]) {
+          e.preventDefault();
+          const chosen = filtered[selIdx];
+          closeCmd();
+          chosen.run();
+        } else if (e.key === "Escape") {
+          closeCmd();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (cmdBackdrop.classList.contains("open")) closeCmd();
+          else openCmd();
+        } else if (e.key === "Escape" && cmdBackdrop.classList.contains("open")) {
+          closeCmd();
+        }
+      });
+
+      /* ---- Scroll Reveal ---- */
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+      }
+
+      /* ---- Active Nav Highlight ---- */
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const sections = Array.from(document.querySelectorAll("main section[id]"));
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY + 120;
+        let current = "";
+        sections.forEach((s) => { if (s.offsetTop <= y) current = s.id; });
+        navLinks.forEach((a) => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+        });
+      }, { passive: true });
+
+      /* ---- Optional Live GitHub Sync (CORS-safe, silent fallback) ---- */
+      function fetchWithTimeout(url, ms) {
+        if (typeof AbortController === "undefined") return fetch(url);
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), ms);
+        return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(t));
+      }
+
+      Promise.all([
+        fetchWithTimeout("https://api.github.com/users/xxh11432", 4500).then((r) => r.ok ? r.json() : null),
+        fetchWithTimeout("https://api.github.com/users/xxh11432/repos?per_page=100", 4500).then((r) => r.ok ? r.json() : null)
+      ])
+        .then(([user, repos]) => {
+          const badge = document.getElementById("teleSource");
+          if (user && typeof user.public_repos === "number") {
+            document.getElementById("statRepos").textContent = user.public_repos;
+            badge.textContent = "LIVE";
+            badge.classList.add("live");
+          }
+          if (Array.isArray(repos)) {
+            const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+            document.getElementById("statStars").textContent = totalStars;
+            repos.forEach((r) => {
+              const target = document.querySelector('[data-stars-repo="' + r.name + '"]');
+              if (target) target.textContent = r.stargazers_count || 0;
+            });
+          }
+        })
+        .catch(() => { /* Keep verified snapshot silently with zero console errors */ });
+    })();
+  </script>
 </body>
 </html>

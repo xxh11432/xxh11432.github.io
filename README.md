@@ -1,126 +1,25 @@
-<div align="center">
+# xxh11432.github.io
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://xxh11432.github.io/assets/images/coding.gif" />
-  <source media="(prefers-color-scheme: light)" srcset="https://xxh11432.github.io/assets/images/developer.svg" height="225px" />
-  <img src="https://xxh11432.github.io/assets/images/coding.gif" />
-</picture>
+熊潇华（[@xxh11432](https://github.com/xxh11432)）的个人主页，托管于 GitHub Pages：
 
-<div>&nbsp;</div>
+- 在线地址：**https://xxh11432.github.io/**
+- 旗舰项目：**[GitStarts](https://www.gitstars.cn/)**（[源码](https://github.com/xxh11432/GitStarts)）
 
-<div>
-  <!-- visitor -->
-  <img src="https://komarev.com/ghpvc/?username=xxh11432&label=Views&color=orange&style=flat" alt="访问量统计" />
-</div>
+## 设计与特性
 
-</div>
+- **极客账本视觉体系（Engineering Ledger）**：深色黑曜石终端风默认主题 + 浅色蓝图主题自由切换（`localStorage` 持久化）
+- **零外部阻塞依赖**：纯原生 HTML / CSS / JavaScript，内联 SVG Favicon，静态本地资源，避免第三方图床与统计代理超时报错
+- **交互式终端**：Hero 区域内置 `xxh11432@cqu` 命令行（支持 `help` / `ls` / `cat <repo>` / `stack` / `stats` / `theme` / `contact` / `clear`）
+- **命令面板**：支持 `⌘K` / `Ctrl+K` 键盘检索与快捷跳转
+- **完整开源矩阵**：收录 `GitStarts`、`AppGitstars`、`resume-skills`、`resume-master`、`code-review-skill` 全部 5 个公开项目，支持分类筛选与语言分布展示
+- **实时数据同步与优雅降级**：尝试通过 CORS 友好的 GitHub REST API 更新仓库数与 Star 数；失败或离线时静默回退至已验证快照，控制台零报错
 
-#  🙋 Hello
+## 本次修复记录
 
-<table>
+- 移除无法访问或已超时的第三方外链统计/图标（`github-readme-stats.vercel.app`、`techstack-generator.vercel.app`、`streak-stats.demolab.com` 等）
+- 停用长期失败或冗余的模板 GitHub Actions（`contrib.yml` 403、`metrics.yml` 缺 `METRICS_TOKEN`、`waka.yml` 缺 `GH_TOKEN`/`WAKATIME_API_KEY`、`snake.yml` 重复生成）
+- 替换占位的外部头像与杂乱模板 README，改用真实 GitHub 头像与 `GitStarts` 实景截图
 
-<tr><td>
+## 本地预览
 
-### 🤺 About Me
-
-<img align="right" width="88" src="https://xxh11432.github.io/assets/images/jobs.png" />
-
-<p>&emsp;&emsp;嗨，你好，我是小熊同学。热爱编程、摄影、读书、旅行。</p>
-<p>&emsp;&emsp;热爱计算机科学和 IT 互联网事业，希望能成为一名优秀的开发者。</p>
-<p>&emsp;&emsp;我们正在让这个世界变得更加美好，通过代码的重复使用和延展构建完美体系。</p>
-<p>&emsp;&emsp;<strong>We're making the world a better place. Through constructing elegant hierarchies for maximum code reuse and extensibility.</strong></p>
-
-</tr></td>
-
-<tr><td>
-
-### 📊 WakaTime
-
-<!--START_SECTION:waka-->
-<!--END_SECTION:waka-->
-
-</td></tr>
-
-</table>
-
-<img width="200%" src="https://xxh11432.github.io/assets/images/hr.gif" />
-
-<div align="center">
-
-</div>
-
-<img width="200%" src="https://xxh11432.github.io/assets/images/hr.gif" />
-
-<div align="center" >
-
-<div align="center" >
-
-
-![HTML5 Badge](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=fff&style=flat)
-![CSS3 Badge](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=fff&style=flat)
-![JavaScript Badge](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000&style=flat)
-![Vue.js Badge](https://img.shields.io/badge/Vue.js-4FC08D?logo=vuedotjs&logoColor=fff&style=flat)
-![React Badge](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=000&style=flat)
-![Python Badge](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff&style=flat)
-![Spring Badge](https://img.shields.io/badge/Spring-6DB33F?logo=spring&logoColor=fff&style=flat)
-![Qt Badge](https://img.shields.io/badge/Qt-41CD52?logo=qt&logoColor=fff&style=flat)
-![MongoDB Badge](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=fff&style=flat)
-![Django Badge](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=fff&style=flat)
-
-![C Badge](https://img.shields.io/badge/C-A8B9CC?logo=c&logoColor=fff&style=flat)
-![C++ Badge](https://img.shields.io/badge/C%2B%2B-00599C?logo=cplusplus&logoColor=fff&style=flat)
-![C Sharp Badge](https://img.shields.io/badge/C%20Sharp-239120?logo=csharp&logoColor=fff&style=flat)
-![R Badge](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=fff&style=flat)
-![PHP Badge](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=fff&style=flat)
-![TypeScript Badge](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff&style=flat)
-![Node.js Badge](https://img.shields.io/badge/Node.js-393?logo=nodedotjs&logoColor=fff&style=flat)
-![jQuery Badge](https://img.shields.io/badge/jQuery-0769AD?logo=jquery&logoColor=fff&style=flat)
-![Vite Badge](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=fff&style=flat)
-![Android Badge](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=fff&style=flat)
-![Three.js Badge](https://img.shields.io/badge/Three.js-092E20?logo=threedotjs&logoColor=fff&style=flat)
-
-![Xiaomi Badge](https://img.shields.io/badge/Xiaomi-FF6900?logo=xiaomi&logoColor=fff&style=flat)
-![Linux Badge](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=000&style=flat)
-![Lenovo Badge](https://img.shields.io/badge/Lenovo-E2231A?logo=lenovo&logoColor=fff&style=flat)
-![Windows Badge](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=fff&style=flat)
-![Visual Studio Code Badge](https://img.shields.io/badge/Visual%20Studio%20Code-007ACC?logo=visualstudiocode&logoColor=fff&style=flat)
-![Adobe Photoshop Badge](https://img.shields.io/badge/Adobe%20Photoshop-31A8FF?logo=adobephotoshop&logoColor=fff&style=flat)
-![Visual Studio Badge](https://img.shields.io/badge/Visual%20Studio-5C2D91?logo=visualstudio&logoColor=fff&style=flat)
-![GitHub Badge](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=fff&style=flat)
-
-<img src="https://skillicons.dev/icons?i=ps,ai,pr,c,cpp,cs,ts,discord,twitter,mongodb,instagram,idea,git" /><br>
-
-<!-- svg -->
-<img src="https://techstack-generator.vercel.app/kubernetes-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 50px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/js-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 50px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/mysql-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 50px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/webpack-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 0px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/docker-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 50px; margin-bottom: 0px;" /> 
-<img src="https://techstack-generator.vercel.app/redux-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 0px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/java-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 0px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/eslint-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 0px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/aws-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 50px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/ts-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 50px; margin-bottom: 0px;" />
-<img src="https://techstack-generator.vercel.app/nginx-icon.svg" alt="icon" width="65" style="width: 65px; height: 65px; margin-right: 50px; margin-bottom: 0px;" /><br>
-
-<!-- gif -->
-<img height="100" width="100" src="https://xxh11432.github.io/assets/images/html.webp">
-<img height="100" width="100" src="https://xxh11432.github.io/assets/images/cssgif.webp">
-<img height="100" width="100" src="https://xxh11432.github.io/assets/images/vscode.webp">
-<img height="100" width="100" src="https://xxh11432.github.io/assets/images/react.webp">
-<img height="95" width="95" src="https://xxh11432.github.io/assets/images/vue.webp">
-<img height="100" width="100" src="https://xxh11432.github.io/assets/images/python.webp">
-<img height="100" width="100" src="https://xxh11432.github.io/assets/images/js.webp">
-<img height="100" width="100" src="https://xxh11432.github.io/assets/images/github.webp">
-
-</div>
-
-<img width="200%" src="https://xxh11432.github.io/assets/images/hr.gif" />
-
-<div align="center">
-
-<img width="36%" src="https://xxh11432.github.io/assets/images/githubgif.gif" />
-
-</div>
-
-</div>
+直接用浏览器打开 `index.html` 即可（无需构建步骤）。
