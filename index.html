@@ -1554,7 +1554,7 @@
         <div class="flagship-top">
           <div>
             <span class="live-badge"><span class="pulse"></span>已上线 · www.gitstars.cn</span>
-            <h3>有个想法，先查开源档案。</h3>
+            <h3>有个想法，先问一句。</h3>
             <p>
               从「GitHub 热门仓库聚合」演进为「输入想法 → 语义匹配 → AI 深读 → 横向对比 → 决策沉淀」的一站式开源选型平台。
               M8 已上线子问题多路召回、加权 RRF 与多 query 交叉编码精排，并附 40 条用例 LLM-as-Judge 评测体系。
@@ -1581,7 +1581,7 @@
               <div class="browser-url">https://www.gitstars.cn</div>
               <span class="mono" style="font-size:0.65rem;color:var(--emerald)">● 200</span>
             </div>
-            <img src="./assets/images/gitstars-home.png" alt="GitStarts 首页截图：有个想法，先查开源档案" loading="lazy" />
+            <img id="gitstarsShot" src="./assets/images/gitstars-home.png?v=20261227" alt="GitStarts 首页截图：有个想法，先问一句。" loading="lazy" />
           </a>
         </div>
         <div class="pipeline">
@@ -1982,6 +1982,12 @@
       function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         themeIcon.innerHTML = theme === "light" ? MOON_SVG : SUN_SVG;
+        const shot = document.getElementById("gitstarsShot");
+        if (shot) {
+          shot.src = theme === "light"
+            ? "./assets/images/gitstars-home-light.png?v=20261227"
+            : "./assets/images/gitstars-home.png?v=20261227";
+        }
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#f6f8fb" : "#07090d");
         try { localStorage.setItem("xxh-theme", theme); } catch (e) {}
